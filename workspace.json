@@ -1,0 +1,780 @@
+{
+  "configuration" : { },
+  "description" : "Documentation for the Bookstore System using C4 Model",
+  "documentation" : { },
+  "id" : 1,
+  "lastModifiedAgent" : "structurizr-ui",
+  "lastModifiedDate" : "2025-12-05T10:42:17Z",
+  "model" : {
+    "people" : [ {
+      "description" : "A user exploring books.",
+      "id" : "1",
+      "name" : "Public User",
+      "properties" : {
+        "structurizr.dsl.identifier" : "publicUser"
+      },
+      "relationships" : [ {
+        "description" : "Uses",
+        "destinationId" : "8",
+        "id" : "21",
+        "sourceId" : "1",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Uses",
+        "destinationId" : "7",
+        "id" : "22",
+        "linkedRelationshipId" : "21",
+        "sourceId" : "1"
+      }, {
+        "description" : "Interacts with",
+        "destinationId" : "7",
+        "id" : "47",
+        "sourceId" : "1",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "A registered user looking to buy books.",
+      "id" : "2",
+      "name" : "Authorized User",
+      "properties" : {
+        "structurizr.dsl.identifier" : "authorizedUser"
+      },
+      "relationships" : [ {
+        "description" : "Uses",
+        "destinationId" : "8",
+        "id" : "23",
+        "sourceId" : "2",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Uses",
+        "destinationId" : "7",
+        "id" : "24",
+        "linkedRelationshipId" : "23",
+        "sourceId" : "2"
+      }, {
+        "description" : "Interacts with",
+        "destinationId" : "7",
+        "id" : "48",
+        "sourceId" : "2",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "An administrator managing the bookstore.",
+      "id" : "3",
+      "name" : "Internal User",
+      "properties" : {
+        "structurizr.dsl.identifier" : "internalUser"
+      },
+      "relationships" : [ {
+        "description" : "Uses",
+        "destinationId" : "9",
+        "id" : "27",
+        "sourceId" : "3",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Uses",
+        "destinationId" : "7",
+        "id" : "28",
+        "linkedRelationshipId" : "27",
+        "sourceId" : "3"
+      }, {
+        "description" : "Interacts with",
+        "destinationId" : "7",
+        "id" : "49",
+        "sourceId" : "3",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    } ],
+    "softwareSystems" : [ {
+      "description" : "External system for authorization purposes.",
+      "documentation" : { },
+      "id" : "4",
+      "name" : "Identity Provider System",
+      "properties" : {
+        "structurizr.dsl.identifier" : "idProvider"
+      },
+      "tags" : "Element,Software System,External System"
+    }, {
+      "description" : "External system providing published book details.",
+      "documentation" : { },
+      "id" : "5",
+      "name" : "Publisher System",
+      "properties" : {
+        "structurizr.dsl.identifier" : "publisherSystem"
+      },
+      "tags" : "Element,Software System,External System"
+    }, {
+      "description" : "3rd party service handling book delivery.",
+      "documentation" : { },
+      "id" : "6",
+      "name" : "Shipping Service",
+      "properties" : {
+        "structurizr.dsl.identifier" : "shippingService"
+      },
+      "tags" : "Element,Software System,External System"
+    }, {
+      "containers" : [ {
+        "description" : "Provide functionalities to public and authorized users.",
+        "documentation" : { },
+        "id" : "8",
+        "name" : "Front-store Application",
+        "properties" : {
+          "structurizr.dsl.identifier" : "frontStoreApp"
+        },
+        "relationships" : [ {
+          "description" : "Search books using HTTPS",
+          "destinationId" : "11",
+          "id" : "25",
+          "sourceId" : "8",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        }, {
+          "description" : "Search books and place order using HTTPS",
+          "destinationId" : "10",
+          "id" : "26",
+          "sourceId" : "8",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        } ],
+        "tags" : "Element,Container,Web Browser",
+        "technology" : "JavaScript & ReactJS"
+      }, {
+        "description" : "Provide administration functionalities to internal users.",
+        "documentation" : { },
+        "id" : "9",
+        "name" : "Back-office Application",
+        "properties" : {
+          "structurizr.dsl.identifier" : "backOfficeApp"
+        },
+        "relationships" : [ {
+          "description" : "Administrate books and purchases using HTTPS",
+          "destinationId" : "12",
+          "id" : "29",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        }, {
+          "description" : "Calls to manage books",
+          "destinationId" : "13",
+          "id" : "42",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        } ],
+        "tags" : "Element,Container,Web Browser",
+        "technology" : "JavaScript & ReactJS"
+      }, {
+        "description" : "Allows authorized users to search books.",
+        "documentation" : { },
+        "id" : "10",
+        "name" : "Search API",
+        "properties" : {
+          "structurizr.dsl.identifier" : "searchApi"
+        },
+        "relationships" : [ {
+          "description" : "Authorizes user requests",
+          "destinationId" : "4",
+          "id" : "30",
+          "sourceId" : "10",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        }, {
+          "description" : "Gets book information",
+          "destinationId" : "16",
+          "id" : "32",
+          "sourceId" : "10",
+          "tags" : "Relationship"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Go"
+      }, {
+        "description" : "Allows public users to search books information.",
+        "documentation" : { },
+        "id" : "11",
+        "name" : "Public Web API",
+        "properties" : {
+          "structurizr.dsl.identifier" : "publicWebApi"
+        },
+        "relationships" : [ {
+          "description" : "Read/Write data",
+          "destinationId" : "17",
+          "id" : "33",
+          "sourceId" : "11",
+          "tags" : "Relationship",
+          "technology" : "SQL/TCP"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Go"
+      }, {
+        "components" : [ {
+          "description" : "Allow administrating book details.",
+          "documentation" : { },
+          "id" : "13",
+          "name" : "Book Service",
+          "properties" : {
+            "structurizr.dsl.identifier" : "bookService"
+          },
+          "relationships" : [ {
+            "description" : "Reads/Writes book details",
+            "destinationId" : "17",
+            "id" : "43",
+            "sourceId" : "13",
+            "tags" : "Relationship",
+            "technology" : "SQL/TCP"
+          }, {
+            "description" : "Triggers event publishing",
+            "destinationId" : "15",
+            "id" : "45",
+            "sourceId" : "13",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Go Service"
+        }, {
+          "description" : "Authorize internal users using Identity Provider.",
+          "documentation" : { },
+          "id" : "14",
+          "name" : "Authorizer",
+          "properties" : {
+            "structurizr.dsl.identifier" : "authorizer"
+          },
+          "relationships" : [ {
+            "description" : "Authorizes internal users",
+            "destinationId" : "4",
+            "id" : "44",
+            "sourceId" : "14",
+            "tags" : "Relationship",
+            "technology" : "HTTPS"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Go Service"
+        }, {
+          "description" : "Publish book-related events.",
+          "documentation" : { },
+          "id" : "15",
+          "name" : "Book Events Publisher",
+          "properties" : {
+            "structurizr.dsl.identifier" : "eventPublisher"
+          },
+          "relationships" : [ {
+            "description" : "Publishes book-related events",
+            "destinationId" : "18",
+            "id" : "46",
+            "sourceId" : "15",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Go Service"
+        } ],
+        "description" : "Allows internal users to manage books and purchases.",
+        "documentation" : { },
+        "id" : "12",
+        "name" : "Admin Web API",
+        "properties" : {
+          "structurizr.dsl.identifier" : "adminWebApi"
+        },
+        "relationships" : [ {
+          "description" : "Authorized by",
+          "destinationId" : "4",
+          "id" : "34",
+          "sourceId" : "12",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        }, {
+          "description" : "Read/Write data",
+          "destinationId" : "17",
+          "id" : "35",
+          "sourceId" : "12",
+          "tags" : "Relationship",
+          "technology" : "SQL/TCP"
+        }, {
+          "description" : "Publish book events",
+          "destinationId" : "18",
+          "id" : "36",
+          "sourceId" : "12",
+          "tags" : "Relationship"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Go"
+      }, {
+        "description" : "Stores book searchable data.",
+        "documentation" : { },
+        "id" : "16",
+        "name" : "Search Database",
+        "properties" : {
+          "structurizr.dsl.identifier" : "searchDb"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "Elasticsearch"
+      }, {
+        "description" : "Stores the data.",
+        "documentation" : { },
+        "id" : "17",
+        "name" : "Bookstore Database",
+        "properties" : {
+          "structurizr.dsl.identifier" : "bookstoreDb"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "PostgreSQL"
+      }, {
+        "description" : "Handles book published events.",
+        "documentation" : { },
+        "id" : "18",
+        "name" : "Book Event System",
+        "properties" : {
+          "structurizr.dsl.identifier" : "bookEventSystem"
+        },
+        "relationships" : [ {
+          "description" : "Forward book published event",
+          "destinationId" : "19",
+          "id" : "37",
+          "sourceId" : "18",
+          "tags" : "Relationship"
+        } ],
+        "tags" : "Element,Container,Queue",
+        "technology" : "Apache Kafka 3.0"
+      }, {
+        "description" : "Handle book update events and write to Search Database.",
+        "documentation" : { },
+        "id" : "19",
+        "name" : "Book Search Event Consumer",
+        "properties" : {
+          "structurizr.dsl.identifier" : "searchConsumer"
+        },
+        "relationships" : [ {
+          "description" : "Write book updates",
+          "destinationId" : "16",
+          "id" : "38",
+          "sourceId" : "19",
+          "tags" : "Relationship"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Go"
+      }, {
+        "description" : "Listen to external events and update data.",
+        "documentation" : { },
+        "id" : "20",
+        "name" : "Publisher Recurrent Updater",
+        "properties" : {
+          "structurizr.dsl.identifier" : "publisherUpdater"
+        },
+        "relationships" : [ {
+          "description" : "Listens to external events",
+          "destinationId" : "5",
+          "id" : "39",
+          "sourceId" : "20",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Updates data changes",
+          "destinationId" : "12",
+          "id" : "41",
+          "sourceId" : "20",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Go"
+      } ],
+      "description" : "Allows users to interact with book records.",
+      "documentation" : { },
+      "id" : "7",
+      "name" : "Bookstore System",
+      "properties" : {
+        "structurizr.dsl.identifier" : "bookstoreSystem"
+      },
+      "relationships" : [ {
+        "description" : "Authorizes user requests",
+        "destinationId" : "4",
+        "id" : "31",
+        "linkedRelationshipId" : "30",
+        "sourceId" : "7",
+        "technology" : "HTTPS"
+      }, {
+        "description" : "Listens to external events",
+        "destinationId" : "5",
+        "id" : "40",
+        "linkedRelationshipId" : "39",
+        "sourceId" : "7"
+      }, {
+        "description" : "Uses for authorization",
+        "destinationId" : "4",
+        "id" : "50",
+        "sourceId" : "7",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Collects published book details",
+        "destinationId" : "5",
+        "id" : "51",
+        "sourceId" : "7",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Connects for book delivery",
+        "destinationId" : "6",
+        "id" : "52",
+        "sourceId" : "7",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Software System"
+    } ]
+  },
+  "name" : "Bookstore System",
+  "properties" : {
+    "structurizr.inspection.info" : "0",
+    "structurizr.inspection.ignore" : "0",
+    "structurizr.inspection.error" : "23",
+    "structurizr.inspection.warning" : "0",
+    "structurizr.dsl" : "d29ya3NwYWNlICJCb29rc3RvcmUgU3lzdGVtIiAiRG9jdW1lbnRhdGlvbiBmb3IgdGhlIEJvb2tzdG9yZSBTeXN0ZW0gdXNpbmcgQzQgTW9kZWwiIHsKCiAgICBtb2RlbCB7CiAgICAgICAgIyBBY3RvcnMgKFVzZXJzKQogICAgICAgIHB1YmxpY1VzZXIgPSBwZXJzb24gIlB1YmxpYyBVc2VyIiAiQSB1c2VyIGV4cGxvcmluZyBib29rcy4iCiAgICAgICAgYXV0aG9yaXplZFVzZXIgPSBwZXJzb24gIkF1dGhvcml6ZWQgVXNlciIgIkEgcmVnaXN0ZXJlZCB1c2VyIGxvb2tpbmcgdG8gYnV5IGJvb2tzLiIKICAgICAgICBpbnRlcm5hbFVzZXIgPSBwZXJzb24gIkludGVybmFsIFVzZXIiICJBbiBhZG1pbmlzdHJhdG9yIG1hbmFnaW5nIHRoZSBib29rc3RvcmUuIgoKICAgICAgICAjIEV4dGVybmFsIFN5c3RlbXMKICAgICAgICBpZFByb3ZpZGVyID0gc29mdHdhcmVTeXN0ZW0gIklkZW50aXR5IFByb3ZpZGVyIFN5c3RlbSIgIkV4dGVybmFsIHN5c3RlbSBmb3IgYXV0aG9yaXphdGlvbiBwdXJwb3Nlcy4iICJFeHRlcm5hbCBTeXN0ZW0iCiAgICAgICAgcHVibGlzaGVyU3lzdGVtID0gc29mdHdhcmVTeXN0ZW0gIlB1Ymxpc2hlciBTeXN0ZW0iICJFeHRlcm5hbCBzeXN0ZW0gcHJvdmlkaW5nIHB1Ymxpc2hlZCBib29rIGRldGFpbHMuIiAiRXh0ZXJuYWwgU3lzdGVtIgogICAgICAgIHNoaXBwaW5nU2VydmljZSA9IHNvZnR3YXJlU3lzdGVtICJTaGlwcGluZyBTZXJ2aWNlIiAiM3JkIHBhcnR5IHNlcnZpY2UgaGFuZGxpbmcgYm9vayBkZWxpdmVyeS4iICJFeHRlcm5hbCBTeXN0ZW0iCgogICAgICAgICMgQm9va3N0b3JlIFN5c3RlbSAoU3lzdGVtIFNjb3BlKQogICAgICAgIGJvb2tzdG9yZVN5c3RlbSA9IHNvZnR3YXJlU3lzdGVtICJCb29rc3RvcmUgU3lzdGVtIiAiQWxsb3dzIHVzZXJzIHRvIGludGVyYWN0IHdpdGggYm9vayByZWNvcmRzLiIgewoKICAgICAgICAgICAgIyBMZXZlbCAyOiBDb250YWluZXJzCiAgICAgICAgICAgIGZyb250U3RvcmVBcHAgPSBjb250YWluZXIgIkZyb250LXN0b3JlIEFwcGxpY2F0aW9uIiAiUHJvdmlkZSBmdW5jdGlvbmFsaXRpZXMgdG8gcHVibGljIGFuZCBhdXRob3JpemVkIHVzZXJzLiIgIkphdmFTY3JpcHQgJiBSZWFjdEpTIiAiV2ViIEJyb3dzZXIiCiAgICAgICAgICAgIGJhY2tPZmZpY2VBcHAgPSBjb250YWluZXIgIkJhY2stb2ZmaWNlIEFwcGxpY2F0aW9uIiAiUHJvdmlkZSBhZG1pbmlzdHJhdGlvbiBmdW5jdGlvbmFsaXRpZXMgdG8gaW50ZXJuYWwgdXNlcnMuIiAiSmF2YVNjcmlwdCAmIFJlYWN0SlMiICJXZWIgQnJvd3NlciIKCiAgICAgICAgICAgIHNlYXJjaEFwaSA9IGNvbnRhaW5lciAiU2VhcmNoIEFQSSIgIkFsbG93cyBhdXRob3JpemVkIHVzZXJzIHRvIHNlYXJjaCBib29rcy4iICJHbyIKICAgICAgICAgICAgcHVibGljV2ViQXBpID0gY29udGFpbmVyICJQdWJsaWMgV2ViIEFQSSIgIkFsbG93cyBwdWJsaWMgdXNlcnMgdG8gc2VhcmNoIGJvb2tzIGluZm9ybWF0aW9uLiIgIkdvIgogICAgICAgICAgICAKICAgICAgICAgICAgIyBDb250YWluZXIgY29udGFpbmluZyBDb21wb25lbnRzIChMZXZlbCAzIFNjb3BlKQogICAgICAgICAgICBhZG1pbldlYkFwaSA9IGNvbnRhaW5lciAiQWRtaW4gV2ViIEFQSSIgIkFsbG93cyBpbnRlcm5hbCB1c2VycyB0byBtYW5hZ2UgYm9va3MgYW5kIHB1cmNoYXNlcy4iICJHbyIgewogICAgICAgICAgICAgICAgIyBMZXZlbCAzOiBDb21wb25lbnRzCiAgICAgICAgICAgICAgICBib29rU2VydmljZSA9IGNvbXBvbmVudCAiQm9vayBTZXJ2aWNlIiAiQWxsb3cgYWRtaW5pc3RyYXRpbmcgYm9vayBkZXRhaWxzLiIgIkdvIFNlcnZpY2UiCiAgICAgICAgICAgICAgICBhdXRob3JpemVyID0gY29tcG9uZW50ICJBdXRob3JpemVyIiAiQXV0aG9yaXplIGludGVybmFsIHVzZXJzIHVzaW5nIElkZW50aXR5IFByb3ZpZGVyLiIgIkdvIFNlcnZpY2UiCiAgICAgICAgICAgICAgICBldmVudFB1Ymxpc2hlciA9IGNvbXBvbmVudCAiQm9vayBFdmVudHMgUHVibGlzaGVyIiAiUHVibGlzaCBib29rLXJlbGF0ZWQgZXZlbnRzLiIgIkdvIFNlcnZpY2UiCiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIHNlYXJjaERiID0gY29udGFpbmVyICJTZWFyY2ggRGF0YWJhc2UiICJTdG9yZXMgYm9vayBzZWFyY2hhYmxlIGRhdGEuIiAiRWxhc3RpY3NlYXJjaCIgIkRhdGFiYXNlIgogICAgICAgICAgICBib29rc3RvcmVEYiA9IGNvbnRhaW5lciAiQm9va3N0b3JlIERhdGFiYXNlIiAiU3RvcmVzIHRoZSBkYXRhLiIgIlBvc3RncmVTUUwiICJEYXRhYmFzZSIKICAgICAgICAgICAgCiAgICAgICAgICAgIGJvb2tFdmVudFN5c3RlbSA9IGNvbnRhaW5lciAiQm9vayBFdmVudCBTeXN0ZW0iICJIYW5kbGVzIGJvb2sgcHVibGlzaGVkIGV2ZW50cy4iICJBcGFjaGUgS2Fma2EgMy4wIiAiUXVldWUiCiAgICAgICAgICAgIAogICAgICAgICAgICBzZWFyY2hDb25zdW1lciA9IGNvbnRhaW5lciAiQm9vayBTZWFyY2ggRXZlbnQgQ29uc3VtZXIiICJIYW5kbGUgYm9vayB1cGRhdGUgZXZlbnRzIGFuZCB3cml0ZSB0byBTZWFyY2ggRGF0YWJhc2UuIiAiR28iCiAgICAgICAgICAgIHB1Ymxpc2hlclVwZGF0ZXIgPSBjb250YWluZXIgIlB1Ymxpc2hlciBSZWN1cnJlbnQgVXBkYXRlciIgIkxpc3RlbiB0byBleHRlcm5hbCBldmVudHMgYW5kIHVwZGF0ZSBkYXRhLiIgIkdvIgoKICAgICAgICAgICAgIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQogICAgICAgICAgICAjIFJlbGF0aW9uc2hpcHMgLSBMZXZlbCAyIChDb250YWluZXIgSW50ZXJhY3Rpb25zKQogICAgICAgICAgICAjIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCiAgICAgICAgICAgIAogICAgICAgICAgICAjIEZyb250LXN0b3JlIGludGVyYWN0aW9ucwogICAgICAgICAgICBwdWJsaWNVc2VyIC0+IGZyb250U3RvcmVBcHAgIlVzZXMiCiAgICAgICAgICAgIGF1dGhvcml6ZWRVc2VyIC0+IGZyb250U3RvcmVBcHAgIlVzZXMiCiAgICAgICAgICAgIGZyb250U3RvcmVBcHAgLT4gcHVibGljV2ViQXBpICJTZWFyY2ggYm9va3MgdXNpbmcgSFRUUFMiICJKU09OL0hUVFBTIgogICAgICAgICAgICBmcm9udFN0b3JlQXBwIC0+IHNlYXJjaEFwaSAiU2VhcmNoIGJvb2tzIGFuZCBwbGFjZSBvcmRlciB1c2luZyBIVFRQUyIgIkpTT04vSFRUUFMiCgogICAgICAgICAgICAjIEJhY2stb2ZmaWNlIGludGVyYWN0aW9ucwogICAgICAgICAgICBpbnRlcm5hbFVzZXIgLT4gYmFja09mZmljZUFwcCAiVXNlcyIKICAgICAgICAgICAgYmFja09mZmljZUFwcCAtPiBhZG1pbldlYkFwaSAiQWRtaW5pc3RyYXRlIGJvb2tzIGFuZCBwdXJjaGFzZXMgdXNpbmcgSFRUUFMiICJKU09OL0hUVFBTIgoKICAgICAgICAgICAgIyBTZWFyY2ggQVBJIGxvZ2ljCiAgICAgICAgICAgIHNlYXJjaEFwaSAtPiBpZFByb3ZpZGVyICJBdXRob3JpemVzIHVzZXIgcmVxdWVzdHMiICJIVFRQUyIKICAgICAgICAgICAgc2VhcmNoQXBpIC0+IHNlYXJjaERiICJHZXRzIGJvb2sgaW5mb3JtYXRpb24iCgogICAgICAgICAgICAjIFB1YmxpYyBXZWIgQVBJIGxvZ2ljCiAgICAgICAgICAgIHB1YmxpY1dlYkFwaSAtPiBib29rc3RvcmVEYiAiUmVhZC9Xcml0ZSBkYXRhIiAiU1FML1RDUCIKCiAgICAgICAgICAgICMgQWRtaW4gV2ViIEFQSSBsb2dpYyAoUmVsYXRpb25zaGlwcyBmcm9tIENvbnRhaW5lciBsZXZlbCBwZXJzcGVjdGl2ZSkKICAgICAgICAgICAgYWRtaW5XZWJBcGkgLT4gaWRQcm92aWRlciAiQXV0aG9yaXplZCBieSIgIkhUVFBTIgogICAgICAgICAgICBhZG1pbldlYkFwaSAtPiBib29rc3RvcmVEYiAiUmVhZC9Xcml0ZSBkYXRhIiAiU1FML1RDUCIKICAgICAgICAgICAgCiAgICAgICAgICAgICMgQm9vayBFdmVudCBMb2dpYwogICAgICAgICAgICBhZG1pbldlYkFwaSAtPiBib29rRXZlbnRTeXN0ZW0gIlB1Ymxpc2ggYm9vayBldmVudHMiCiAgICAgICAgICAgIGJvb2tFdmVudFN5c3RlbSAtPiBzZWFyY2hDb25zdW1lciAiRm9yd2FyZCBib29rIHB1Ymxpc2hlZCBldmVudCIKICAgICAgICAgICAgc2VhcmNoQ29uc3VtZXIgLT4gc2VhcmNoRGIgIldyaXRlIGJvb2sgdXBkYXRlcyIKCiAgICAgICAgICAgICMgUHVibGlzaGVyIFVwZGF0ZXIgTG9naWMKICAgICAgICAgICAgcHVibGlzaGVyVXBkYXRlciAtPiBwdWJsaXNoZXJTeXN0ZW0gIkxpc3RlbnMgdG8gZXh0ZXJuYWwgZXZlbnRzIgogICAgICAgICAgICBwdWJsaXNoZXJVcGRhdGVyIC0+IGFkbWluV2ViQXBpICJVcGRhdGVzIGRhdGEgY2hhbmdlcyIgIkpTT04vSFRUUFMiCiAgICAgICAgICAgIAogICAgICAgICAgICAjIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCiAgICAgICAgICAgICMgUmVsYXRpb25zaGlwcyAtIExldmVsIDMgKENvbXBvbmVudCBJbnRlcmFjdGlvbnMgaW5zaWRlIEFkbWluIFdlYiBBUEkpCiAgICAgICAgICAgICMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KICAgICAgICAgICAgYmFja09mZmljZUFwcCAtPiBib29rU2VydmljZSAiQ2FsbHMgdG8gbWFuYWdlIGJvb2tzIiAiSlNPTi9IVFRQUyIKICAgICAgICAgICAgCiAgICAgICAgICAgIGJvb2tTZXJ2aWNlIC0+IGJvb2tzdG9yZURiICJSZWFkcy9Xcml0ZXMgYm9vayBkZXRhaWxzIiAiU1FML1RDUCIKICAgICAgICAgICAgCiAgICAgICAgICAgIGF1dGhvcml6ZXIgLT4gaWRQcm92aWRlciAiQXV0aG9yaXplcyBpbnRlcm5hbCB1c2VycyIgIkhUVFBTIgogICAgICAgICAgICAKICAgICAgICAgICAgYm9va1NlcnZpY2UgLT4gZXZlbnRQdWJsaXNoZXIgIlRyaWdnZXJzIGV2ZW50IHB1Ymxpc2hpbmciCiAgICAgICAgICAgIGV2ZW50UHVibGlzaGVyIC0+IGJvb2tFdmVudFN5c3RlbSAiUHVibGlzaGVzIGJvb2stcmVsYXRlZCBldmVudHMiCiAgICAgICAgfQoKICAgICAgICAjIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQogICAgICAgICMgUmVsYXRpb25zaGlwcyAtIExldmVsIDEgKENvbnRleHQgSW50ZXJhY3Rpb25zKQogICAgICAgICMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCiAgICAgICAgcHVibGljVXNlciAtPiBib29rc3RvcmVTeXN0ZW0gIkludGVyYWN0cyB3aXRoIgogICAgICAgIGF1dGhvcml6ZWRVc2VyIC0+IGJvb2tzdG9yZVN5c3RlbSAiSW50ZXJhY3RzIHdpdGgiCiAgICAgICAgaW50ZXJuYWxVc2VyIC0+IGJvb2tzdG9yZVN5c3RlbSAiSW50ZXJhY3RzIHdpdGgiCiAgICAgICAgCiAgICAgICAgYm9va3N0b3JlU3lzdGVtIC0+IGlkUHJvdmlkZXIgIlVzZXMgZm9yIGF1dGhvcml6YXRpb24iCiAgICAgICAgYm9va3N0b3JlU3lzdGVtIC0+IHB1Ymxpc2hlclN5c3RlbSAiQ29sbGVjdHMgcHVibGlzaGVkIGJvb2sgZGV0YWlscyIKICAgICAgICBib29rc3RvcmVTeXN0ZW0gLT4gc2hpcHBpbmdTZXJ2aWNlICJDb25uZWN0cyBmb3IgYm9vayBkZWxpdmVyeSIKICAgIH0KCiAgICB2aWV3cyB7CiAgICAgICAgIyBMZXZlbCAxCiAgICAgICAgc3lzdGVtQ29udGV4dCBib29rc3RvcmVTeXN0ZW0gIkxldmVsLTEtU3lzdGVtQ29udGV4dCIgewogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICAgICAgYXV0b0xheW91dAogICAgICAgIH0KCiAgICAgICAgIyBMZXZlbCAyCiAgICAgICAgY29udGFpbmVyIGJvb2tzdG9yZVN5c3RlbSAiTGV2ZWwtMi1Db250YWluZXJzIiB7CiAgICAgICAgICAgIGluY2x1ZGUgKgogICAgICAgICAgICBhdXRvTGF5b3V0CiAgICAgICAgfQoKICAgICAgICAjIExldmVsIDMKICAgICAgICBjb21wb25lbnQgYWRtaW5XZWJBcGkgIkxldmVsLTMtQ29tcG9uZW50cyIgewogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICAgICAgYXV0b0xheW91dAogICAgICAgIH0KICAgICAgICAKICAgICAgICAjIFN0eWxlcyBjb25maWd1cmF0aW9uCiAgICAgICAgc3R5bGVzIHsKICAgICAgICAgICAgZWxlbWVudCAiUGVyc29uIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBQZXJzb24KICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIzA4NDI3YgogICAgICAgICAgICAgICAgY29sb3IgI2ZmZmZmZgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIlNvZnR3YXJlIFN5c3RlbSIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjMTE2OGJkCiAgICAgICAgICAgICAgICBjb2xvciAjZmZmZmZmCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiRXh0ZXJuYWwgU3lzdGVtIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICM5OTk5OTkKICAgICAgICAgICAgICAgIGNvbG9yICNmZmZmZmYKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJDb250YWluZXIiIHsKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIzQzOGRkNQogICAgICAgICAgICAgICAgY29sb3IgI2ZmZmZmZgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIldlYiBCcm93c2VyIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBXZWJCcm93c2VyCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiRGF0YWJhc2UiIHsKICAgICAgICAgICAgICAgIHNoYXBlIEN5bGluZGVyCiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICMyZjk1YzcKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJRdWV1ZSIgewogICAgICAgICAgICAgICAgc2hhcGUgUGlwZQogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjMmY5NWM3CiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiQ29tcG9uZW50IiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICM4NWJiZjAKICAgICAgICAgICAgICAgIGNvbG9yICMwMDAwMDAKICAgICAgICAgICAgfQogICAgICAgIH0KICAgIH0KfQ=="
+  },
+  "views" : {
+    "componentViews" : [ {
+      "automaticLayout" : {
+        "applied" : true,
+        "edgeSeparation" : 0,
+        "implementation" : "Graphviz",
+        "nodeSeparation" : 300,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 300,
+        "vertices" : false
+      },
+      "containerId" : "12",
+      "dimensions" : {
+        "height" : 2619,
+        "width" : 3048
+      },
+      "elements" : [ {
+        "id" : "4",
+        "x" : 2397,
+        "y" : 1380
+      }, {
+        "id" : "9",
+        "x" : 239,
+        "y" : 180
+      }, {
+        "id" : "13",
+        "x" : 239,
+        "y" : 780
+      }, {
+        "id" : "14",
+        "x" : 989,
+        "y" : 780
+      }, {
+        "id" : "15",
+        "x" : 239,
+        "y" : 1380
+      }, {
+        "id" : "17",
+        "x" : 1647,
+        "y" : 1380
+      }, {
+        "id" : "18",
+        "x" : 239,
+        "y" : 1980
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "Level-3-Components",
+      "name" : "Component View: Bookstore System - Admin Web API",
+      "order" : 3,
+      "relationships" : [ {
+        "id" : "42"
+      }, {
+        "id" : "43",
+        "vertices" : [ {
+          "x" : 839,
+          "y" : 1080
+        } ]
+      }, {
+        "id" : "44",
+        "vertices" : [ {
+          "x" : 2276,
+          "y" : 1380
+        } ]
+      }, {
+        "id" : "45"
+      }, {
+        "id" : "46"
+      } ]
+    } ],
+    "configuration" : {
+      "branding" : { },
+      "lastSavedView" : "Level-1-SystemContext",
+      "metadataSymbols" : "SquareBrackets",
+      "styles" : {
+        "elements" : [ {
+          "background" : "#85bbf0",
+          "color" : "#000000",
+          "tag" : "Component"
+        }, {
+          "background" : "#438dd5",
+          "color" : "#ffffff",
+          "tag" : "Container"
+        }, {
+          "background" : "#2f95c7",
+          "shape" : "Cylinder",
+          "tag" : "Database"
+        }, {
+          "background" : "#999999",
+          "color" : "#ffffff",
+          "tag" : "External System"
+        }, {
+          "background" : "#08427b",
+          "color" : "#ffffff",
+          "shape" : "Person",
+          "tag" : "Person"
+        }, {
+          "background" : "#2f95c7",
+          "shape" : "Pipe",
+          "tag" : "Queue"
+        }, {
+          "background" : "#1168bd",
+          "color" : "#ffffff",
+          "tag" : "Software System"
+        }, {
+          "shape" : "WebBrowser",
+          "tag" : "Web Browser"
+        } ]
+      },
+      "terminology" : { }
+    },
+    "containerViews" : [ {
+      "automaticLayout" : {
+        "applied" : true,
+        "edgeSeparation" : 0,
+        "implementation" : "Graphviz",
+        "nodeSeparation" : 300,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 300,
+        "vertices" : false
+      },
+      "dimensions" : {
+        "height" : 3899,
+        "width" : 3659
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 199,
+        "y" : 160
+      }, {
+        "id" : "2",
+        "x" : 899,
+        "y" : 160
+      }, {
+        "id" : "3",
+        "x" : 1624,
+        "y" : 160
+      }, {
+        "id" : "4",
+        "x" : 3008,
+        "y" : 3260
+      }, {
+        "id" : "5",
+        "x" : 3008,
+        "y" : 1460
+      }, {
+        "id" : "8",
+        "x" : 849,
+        "y" : 860
+      }, {
+        "id" : "9",
+        "x" : 1599,
+        "y" : 860
+      }, {
+        "id" : "10",
+        "x" : 1491,
+        "y" : 2660
+      }, {
+        "id" : "11",
+        "x" : 1458,
+        "y" : 1460
+      }, {
+        "id" : "12",
+        "x" : 2241,
+        "y" : 1460
+      }, {
+        "id" : "16",
+        "x" : 1866,
+        "y" : 3260
+      }, {
+        "id" : "17",
+        "x" : 1474,
+        "y" : 2060
+      }, {
+        "id" : "18",
+        "x" : 2241,
+        "y" : 2060
+      }, {
+        "id" : "19",
+        "x" : 2241,
+        "y" : 2660
+      }, {
+        "id" : "20",
+        "x" : 2349,
+        "y" : 860
+      } ],
+      "externalSoftwareSystemBoundariesVisible" : false,
+      "key" : "Level-2-Containers",
+      "name" : "Container View: Bookstore System",
+      "order" : 2,
+      "relationships" : [ {
+        "id" : "21"
+      }, {
+        "id" : "23"
+      }, {
+        "id" : "25"
+      }, {
+        "id" : "26",
+        "vertices" : [ {
+          "x" : 1324,
+          "y" : 2360
+        } ]
+      }, {
+        "id" : "27"
+      }, {
+        "id" : "29"
+      }, {
+        "id" : "30",
+        "vertices" : [ {
+          "x" : 2091,
+          "y" : 2960
+        } ]
+      }, {
+        "id" : "32"
+      }, {
+        "id" : "33"
+      }, {
+        "id" : "34",
+        "vertices" : [ {
+          "x" : 2841,
+          "y" : 2060
+        } ]
+      }, {
+        "id" : "35"
+      }, {
+        "id" : "36"
+      }, {
+        "id" : "37"
+      }, {
+        "id" : "38"
+      }, {
+        "id" : "39"
+      }, {
+        "id" : "41"
+      } ],
+      "softwareSystemId" : "7"
+    } ],
+    "systemContextViews" : [ {
+      "automaticLayout" : {
+        "applied" : true,
+        "edgeSeparation" : 0,
+        "implementation" : "Graphviz",
+        "nodeSeparation" : 300,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 300,
+        "vertices" : false
+      },
+      "dimensions" : {
+        "height" : 2000,
+        "width" : 2350
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 275,
+        "y" : 159
+      }, {
+        "id" : "2",
+        "x" : 975,
+        "y" : 159
+      }, {
+        "id" : "3",
+        "x" : 1675,
+        "y" : 159
+      }, {
+        "id" : "4",
+        "x" : 200,
+        "y" : 1459
+      }, {
+        "id" : "5",
+        "x" : 950,
+        "y" : 1459
+      }, {
+        "id" : "6",
+        "x" : 1700,
+        "y" : 1459
+      }, {
+        "id" : "7",
+        "x" : 950,
+        "y" : 859
+      } ],
+      "enterpriseBoundaryVisible" : true,
+      "key" : "Level-1-SystemContext",
+      "name" : "System Context View: Bookstore System",
+      "order" : 1,
+      "relationships" : [ {
+        "id" : "22",
+        "vertices" : [ {
+          "x" : 722,
+          "y" : 793
+        } ]
+      }, {
+        "id" : "24",
+        "vertices" : [ {
+          "x" : 1025,
+          "y" : 684
+        } ]
+      }, {
+        "id" : "28",
+        "vertices" : [ {
+          "x" : 1422,
+          "y" : 574
+        } ]
+      }, {
+        "id" : "31",
+        "vertices" : [ {
+          "x" : 706,
+          "y" : 1191
+        } ]
+      }, {
+        "id" : "40",
+        "vertices" : [ {
+          "x" : 1025,
+          "y" : 1309
+        } ]
+      }, {
+        "id" : "47",
+        "vertices" : [ {
+          "x" : 927,
+          "y" : 574
+        } ]
+      }, {
+        "id" : "48",
+        "vertices" : [ {
+          "x" : 1325,
+          "y" : 684
+        } ]
+      }, {
+        "id" : "49",
+        "vertices" : [ {
+          "x" : 1627,
+          "y" : 793
+        } ]
+      }, {
+        "id" : "50",
+        "vertices" : [ {
+          "x" : 893,
+          "y" : 1426
+        } ]
+      }, {
+        "id" : "51",
+        "vertices" : [ {
+          "x" : 1325,
+          "y" : 1309
+        } ]
+      }, {
+        "id" : "52"
+      } ],
+      "softwareSystemId" : "7"
+    } ]
+  }
+}
